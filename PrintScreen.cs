@@ -6,6 +6,13 @@ namespace CSProject2
 {
 	internal class PrintScreen
 	{
+		//문장 한줄일지도? 몰?루
+		//저장하는 공간!을 만드는 방법!
+		//뭘 저장하려고 하는지? 무슨 이름으로 부를 것인지
+		// 자료의 형태 => 자료형
+
+		static string? 이름;
+
 		//프로그래밍에서 이름을 지을 때에
 		//띄어쓰기가 안되니까 대신 => _를 쓰거나 
 		//스페이스로 띄어쓰기를 하는 게 아니라 => Shift로 띄어쓰기를 한다!
@@ -40,9 +47,30 @@ namespace CSProject2
 			Console.WriteLine("GAME        ");
 			녹색();
 			Console.WriteLine("==============================");
-		}
+			
+            Console.Write("당신의 이름 : ");
 
-		static void 녹색()
+            입력창색깔();
+            이름 = Console.ReadLine();			
+			색깔초기화();
+			Console.Write("아아, 좋은 이름이네요. [");
+			Console.Write(이름);
+			Console.WriteLine("]라고 부르면 될까요?");
+
+        }
+
+		static void 색깔초기화()
+		{
+            Console.ResetColor();
+        }
+
+        static void 입력창색깔()
+		{
+            Console.BackgroundColor = ConsoleColor.White;
+            Console.ForegroundColor = ConsoleColor.Black;
+        }
+
+        static void 녹색()
 		{
 			Console.ForegroundColor = ConsoleColor.DarkGreen;
 		}
