@@ -60,8 +60,37 @@ namespace CSProject2
 
         }
 
+		//자료형 : 어차피 컴츄터 안에 있는 모든 것은 0과 1
+		//         0과 1의 뭉치를 어떻게 읽을 건지 선택한다
+		//         int long short bool byte float double string => 기본자료형!
+		//         이것들 말고도 직접 만든 웬만한 모든 것들은 자료형으로 쓸 수 있음! (변수 제외)
+		//         개념으로 만들어둔 enum class struct
+		//		   내부 요소를 내가 설명해놓는 모든 것들은 -> 자료형으로 저장할 수 있음
+		//         함수도 자료형으로 저장할 수 있음!
+
+		//나열하다! enumerate
+		//컴퓨터는 숫자로, 나는 글자로 본다
+		//글자를 숫자에 매핑해놓은 것!
+		enum 조작키
+		{
+			//enum에서 부터 시작하니까 보통 마이너스를 신경쓰지 않음!
+			//enum은 int 자료형이랑 똑같고, 범위도 같다!
+			//가끔씩은 -1이 "문제 생김"이라고 표현하는 곳들도 많긴 함!
+            _지정되지않은키 = -1,
+
+            우, 우상, 상, 좌상, 좌, 좌하, 하, 우하,
+			_방향키개수,
+
+			_시스템키시작 = 1000, //enum은 숫자를 할당하는 거니까 우리가 직접 쓸 수 있음!
+			취소, 확인,
+            메뉴,
+			_시스템키끝,
+			_시스템키개수 = _시스템키끝 - _시스템키시작 - 1, //얘네들 전부 숫자니까 바로 계산도 가능함!
+		}
+
 		//키를 눌렀을 때에 모든 키를 다 쓸 수 있는 건 아님!
 		//정해져있는 키 중에 하나를 누를 거잖슨
+		//키를 받아서 구분해보기!
 
 		static void 인풋키보드()
 		{
@@ -80,15 +109,28 @@ namespace CSProject2
 			//  몸통
 			//}
 			//상황 => Case
-			switch (입력한키.Key)
+
+			조작키 결과;
+
+			//키 => 어떤 기능에 해당하는지 연결했음!
+			//A -> B 연결하는 것 자체를 뭐라고 부르는지 아심?
+			//매핑
+			//키 매핑
+			//switch(입력키) => 입력키에 따라 다른 행동!
+			//(입력키)switch => 입력키에 따라 다른 값!
+			결과 = (입력한키.Key) switch
 			{
-				case ConsoleKey.Enter or ConsoleKey.Spacebar:
-					Console.WriteLine("확인!");
-					break;//달리는 스위치는 멈추지 않아. 브레이크가 없으면 중괄호 끝까지 감.
-				case ConsoleKey.Escape: 
-					Console.WriteLine("취소!");
-					break;
-			}			
+				ConsoleKey.UpArrow or ConsoleKey.W      => 조작키.상,
+				ConsoleKey.DownArrow or ConsoleKey.S    => 조작키.하,
+				ConsoleKey.LeftArrow or ConsoleKey.A    => 조작키.좌,
+				ConsoleKey.RightArrow or ConsoleKey.D   => 조작키.우,
+				ConsoleKey.Enter or ConsoleKey.Spacebar => 조작키.확인,
+				//break; 달리는 스위치는 멈추지 않아. 브레이크가 없으면 중괄호 끝까지 감.
+				ConsoleKey.Escape                       => 조작키.메뉴,
+				ConsoleKey.X                            => 조작키.취소,
+				_                                       => 조작키.지정되지않은키
+				//_(언더바)는 무시
+			};	
 		}
 
 		//어떨 때는 이름, 어떨 때는 직업을 써야할 떄
