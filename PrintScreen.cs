@@ -128,7 +128,7 @@ namespace CSProject2
 				//break; 달리는 스위치는 멈추지 않아. 브레이크가 없으면 중괄호 끝까지 감.
 				ConsoleKey.Escape                       => 조작키.메뉴,
 				ConsoleKey.X                            => 조작키.취소,
-				_                                       => 조작키.지정되지않은키
+				_                                       => 조작키._지정되지않은키
 				//_(언더바)는 무시
 			};	
 		}
