@@ -2,31 +2,51 @@
 {
 	internal class Program
 	{
-		//메인		=> 기반이 되는 공간!
-		//프로그램	=> 전자 계산기가 진행하는 함수 f(x) 묶음
-		//									Function => 기능
-		//									길찾기(목표) => 목표를 향한 길찾기!
-		//									공격(누구) => 누구를 때리기!
-		//									f()
-		static void Main()
-		{
-			//PrintScreen.ShowTitle();
+        //메인		=> 기반이 되는 공간!
+        //프로그램	=> 전자 계산기가 진행하는 함수 f(x) 묶음
+        //									Function => 기능
+        //									길찾기(목표) => 목표를 향한 길찾기!
+        //									공격(누구) => 누구를 때리기!
+        //									f()
+        static void Main()
+        {
+            PrintScreen.ShowTitle();
+        }
 
+        static void ReferenceType_ValueType()
+        {
+                
 			float savedTime = 180f, initialTime = -5f;
 			//timePassed는 "실제 값"이 들어가는 공간!
 			float timePassed;
 			timePassed = initialTime;
 
+            //구조체는 "값 타입"입니다!
+            //구조체에다가 다는 구조체를 대입(=)하는 경우에도
+            //복사가 일어난다!
+            //실제 값을 저장하는 용도!
+
+            CCDuration ShieldCharge = new(){type = CrowdControl.Stun, time = 0.02f};
+            CCDuration usingCC;
+            usingCC = ShieldCharge;
+
+            //Unit과 CCDurantion의 개념을 만들어 놓고 왔기 때문에!
+            //복수 대상!
+            //Class는 참조타입 => 몬스터를 바라봐야 한다거나 => 원본을 대상으로 하는 경우!
+            //                   객체 단위의 무언가를 만들 때 사용한다!
 
             Unit sona = new(), teemo = new();
             Unit revengeTarget;
 			revengeTarget = teemo;
 
 			Console.WriteLine($"지난시간 : {timePassed}");
+			Console.WriteLine($"군중제어 : {usingCC.time}");
 			Console.WriteLine($"복수대상 : {revengeTarget.curHP}");
 
 			timePassed += 15f;
+            usingCC.time = 0.5f;
             revengeTarget.curHP = 1;
+
 
             //원본을 따져봤을 때에 => float는 원본이 훼손 x, Unit은 원본이 훼손
             //float는 =을 사용했을 때에 원본을 갖다 넣는 것이 아니라 원본에 있던 "값"을 가져다가 복사해온 것!
@@ -75,14 +95,15 @@
             //값을 저장하느냐 주소를 저장하느냐
             //  값타입          참조타입
 
-            //글면 주소가 있으려면 무슨 짓거리를 해야 하는가?
+            //글면 주소가 있으려면 무슨 짓거리를 해야 하는가?+
             //     ㄴRAM에 이 대상의 위치
             //               ------
             //                처음부터 있는 걸까? => 그때그때 컴퓨터한테 만들어 달라고 해야 함
             //new를 사용하면 대상을 "생성"해서 "RAM에 올려줌" => 올렸음 ㅇㅇ => 주소를 알려줘요
             Console.WriteLine($"=======inspecting======");
-            Console.WriteLine($"지난시간 : {initialTime}");
-            Console.WriteLine($"복수대상 : {sona.curHP}");
+            Console.WriteLine($"초기시간 : {timePassed}");
+            Console.WriteLine($"방패밀기 : {ShieldCharge.time}");
+            Console.WriteLine($"캡틴티모 : {teemo.curHP}");
 
 
 

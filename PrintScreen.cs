@@ -50,9 +50,28 @@ namespace CSProject2
 			Console.WriteLine("GAME        ");
 			녹색();
 			Console.WriteLine("==============================");
+			색깔초기화();
+
+			int select = 1;
+
+			
+			//                 escape sequence (그냥 글자가 아님!)
+			//                 \n = new line   (엔터)
+			//                 \b = Backspace  (하나 지우기)
+			//                 \t = Tab        (탭)
+			//                 \a = Alert      (경고)
+			//                 \" = " 입력, 프로그래밍에서 사용하는 기호를 글자로 쓰고 싶을 때
+			//select가 0번이라면 시작하기에 불이 들어옴
+
+			// if(조건) 내용
+			// else          : if 말고 다른 거
+			반짝한줄("[시작하기]", select, 0);			
+			반짝한줄("[환경설정]", select, 1);
+			반짝한줄("[게임종료]", select, 2);
+            
 
 
-			인풋키보드();
+            인풋키보드();
             이름 = 정보입력("당신의 이름은");			
 			클래스 = 정보입력("당신의 클래스는");
 			Console.WriteLine("아아, 좋네요. [위대한" + 클래스 + 이름 + "]라고 부르면 될까요?");
@@ -178,11 +197,30 @@ namespace CSProject2
             Console.ResetColor();
         }
 
+		//  함수 매개변수에서는 앞쪽에 자주 바꿀/중요한 거 => 뒤쪽에는 일반적으로 계속 똑같이 쓸 거
+		//반짝한줄(숫자, 숫자, 글자)
+		static void 반짝한줄(string sentence, int selectedNumber, int highlightNumber)
+		{
+			// 선택된 숫자와       빛나는 숫자가 동일하면 빛나게 만들기
+            if (selectedNumber == highlightNumber) 선택색깔();
+            else								   색깔초기화();
+            Console.WriteLine(sentence);
+            색깔초기화();
+        }
+
         static void 입력창색깔()
 		{
             Console.BackgroundColor = ConsoleColor.White;
             Console.ForegroundColor = ConsoleColor.Black;
         }
+
+        static void 선택색깔()
+		{
+            Console.BackgroundColor = ConsoleColor.White;
+            Console.ForegroundColor = ConsoleColor.DarkCyan;
+        }
+
+
 
         static void 녹색()
 		{
