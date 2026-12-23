@@ -11,8 +11,64 @@ namespace CSProject2
 		//뭘 저장하려고 하는지? 무슨 이름으로 부를 것인지
 		// 자료의 형태 => 자료형
 		static string? 이름;
-		static string? 클래스;		
+		static string? 클래스;
+        static int index = 0;
 
+		static MainScreenDrawingFunction 본문그리기   =  ShowTitle;  
+		static OptionDrawingFunction     선택지그리기 =  나는타이틀메뉴를그려주는것을해버려; 
+		static InputFunction             입력받기     =  타이틀입력;  
+
+        //스타크래프트 시즈탱크
+        //시즈모드를 하고 난 뒤에 기능이 바뀜
+        //공격 / 이동 등 차이가 큼
+        //기능을 자유롭게 바꿀 수 있음
+        //홀드 => 공격
+        //공격이라는 기능(함수) => Function
+        //어떤 매개변수가 들어갈 수 있을까?
+        //공격명령(대상)
+        //위치사수명령() => 위 둘은 "모양"이 다르다! => 두개를 전환? 바꾸기가 애매함
+        //함수라는 것은 반환값과 매개변수를 가지고 "모양"을 생각해볼 수 있는데
+        //이 "모양"만 똑같으면 바꾸는 건 가능하다!
+        //공격의 모양 : 공격명령(대상)
+        //시즈탱크.공격 = 퉁퉁포;
+        //시즈탱크.공격(드라군) => 퉁퉁포로 공격!
+        //시즈탱크.공격 = 시즈모드;
+        //시즈탱크.공격(드라군) => 시즈모드로 공격!
+        //컴퓨터한테 함수의 "모양"을 미리 알려줄 수 있구나!
+
+        //제 롤 실력 = 아이언
+        //제 기능은 아이언 유저인 거죠!
+        //제 계정이 있습니다. 제 계정이 아이언인가?
+        //탑재된 기능을 좀.. 교체할 수 는 없을까요?
+        //제 계정이 다이아였으면 좋겠음
+        //계정에다가 다른 기능을 탑재 시키는 것 => "대리"
+        //대리를 뛴다 => 대리자 => dwlegate => 델리게이트
+        //함수는 어떻게 만들었는지
+        //void 를 많이 씀 <= 이 위치는 반환값을 넣는 공간이었음
+        //반환값 이름(매개변수)
+        delegate void MainScreenDrawingFunction();
+		delegate void OptionDrawingFunction(ref int select);
+		delegate void InputFunction(조작키 입력된키, ref int select);
+		//입력을 받는 함수는 이렇게 생겼을 거임!
+
+
+
+        //render = 그리기
+        //텍스쳐		: 그림 파일
+        //스프라이트 : 게임에 넣을 수 있도록 정제된 이미지
+        //sprite renderer : 그림을 그리기
+        //mesh renderer   : 3D를 그리기
+        public static void Render()
+		{
+			
+			ShowTitle();								// 본문을 그리는 방법!
+            나는타이틀메뉴를그려주는것을해버려(ref index); // 메뉴를 그리는 방법!
+		}
+
+		public static void Input(조작키 입력된키)
+		{
+			타이틀입력(입력된키, ref index);              // 입력을 받는 방법!
+		}
 
 		//프로그래밍에서 이름을 지을 때에
 		//띄어쓰기가 안되니까 대신 => _를 쓰거나 
@@ -26,7 +82,25 @@ namespace CSProject2
 		//			모든 기능에 기본 탑재!
 		public static void ShowTitle()
 		{
+			//int a = 3;
+			//int b = 3;
+			// b++;
+			// 이때 b의 값은? 4
+			// 이때 a의 값은? 3
+			// 이 친구가 복제되지 않게 참조만 하고싶다
+			//                       Referance
+			// 원본을 그대로 가져가! => 이 안쪽에서 select를 바꾸면 원본도 바뀐다!
 			
+
+			//int select = 0;
+   //         타이틀입력(ref select);
+
+            
+
+			
+   //         이름 = 정보입력("당신의 이름은");			
+			//클래스 = 정보입력("당신의 클래스는");
+			//Console.WriteLine("아아, 좋네요. [위대한" + 클래스 + 이름 + "]라고 부르면 될까요?");
 			
 			//Background : 배경
 			//배경 색깔!
@@ -52,91 +126,91 @@ namespace CSProject2
 			Console.WriteLine("==============================");
 			색깔초기화();
 
-			//int a = 3;
-			//int b = 3;
-			// b++;
-			// 이때 b의 값은? 4
-			// 이때 a의 값은? 3
-			// 이 친구가 복제되지 않게 참조만 하고싶다
-			//                       Referance
-			// 원본을 그대로 가져가! => 이 안쪽에서 select를 바꾸면 원본도 바뀐다!
+        }
+        static void 나는타이틀메뉴를그려주는것을해버려(ref int select)
+        {
+            //                 escape sequence (그냥 글자가 아님!)
+            //                 \n = new line   (엔터)
+            //                 \b = Backspace  (하나 지우기)
+            //                 \t = Tab        (탭)
+            //                 \a = Alert      (경고)
+            //                 \" = " 입력, 프로그래밍에서 사용하는 기호를 글자로 쓰고 싶을 때
+            //select가 0번이라면 시작하기에 불이 들어옴
+
+            // if(조건) 내용
+            // else          : if 말고 다른 거
+            반짝한줄("[시작하기]", select, 0);
+            반짝한줄("[환경설정]", select, 1);
+            반짝한줄("[게임종료]", select, 2);
+
+            //void    : 공허 
+            //string? : 한줄이 있을지도?
+			//확인 / 취소
+			//방향키 입력이 계속 되어야 하는가? => 여부를 돌려줄 수 있도록
+			//가능! => True / False => bool
 			
-
-			int select = 0;
-            타이틀입력(ref select);
-
-            static void 타이틀입력(ref int select)
-			{
-               
-
-
-                //                 escape sequence (그냥 글자가 아님!)
-                //                 \n = new line   (엔터)
-                //                 \b = Backspace  (하나 지우기)
-                //                 \t = Tab        (탭)
-                //                 \a = Alert      (경고)
-                //                 \" = " 입력, 프로그래밍에서 사용하는 기호를 글자로 쓰고 싶을 때
-                //select가 0번이라면 시작하기에 불이 들어옴
-
-                // if(조건) 내용
-                // else          : if 말고 다른 거
-                반짝한줄("[시작하기]", select, 0);
-                반짝한줄("[환경설정]", select, 1);
-                반짝한줄("[게임종료]", select, 2);
-
-                //void    : 공허 
-                //string? : 한줄이 있을지도?
-
-                조작키 입력된키;
-                //키보드에서는 뭐가 나오는지 어떻게 정해야 하고? 이걸 어떻게 저장할 것인지
-                입력된키 = 인풋키보드();
-
-                //입력된 키에 의해서 다른 행동을 할 수 있는 방법!
-                switch (입력된키)
-                {
-                    case 조작키.상:
-                        //둘 중에 더 큰 거    =>최대값() Max()
-                        //1  2  = 2
-                        //7  2  = 7
-
-                        //둘 중에 더 작은 거  =>최소값() Min()
-                        //0  1  = 0
-                        //9999 9999 = 9999
-
-                        //숫자가 계속 내려간다고 했을 때!
-                        //Select가 영원히 내려간다고 생각해보자
-                        //Max(A,B)나 Min(A,B)을 가지고 0보다 밑으로 내려가지 않게 하는 방법이 있음!
-
-                        select = Math.Max(select - 1, 0);
-                        break;
-                    case 조작키.하:
-                        select = Math.Min(select + 1, 2);
-                        break;
-                    default:
-                        break;
-                }
-            }
-
-			
-            이름 = 정보입력("당신의 이름은");			
-			클래스 = 정보입력("당신의 클래스는");
-			Console.WriteLine("아아, 좋네요. [위대한" + 클래스 + 이름 + "]라고 부르면 될까요?");
-			
-
+            
         }
 
-		//자료형 : 어차피 컴퓨터 안에 있는 모든 것은 0과 1
-		//         0과 1의 뭉치를 어떻게 읽을 건지 선택한다
-		//         int long short bool byte float double string => 기본자료형!
-		//         이것들 말고도 직접 만든 웬만한 모든 것들은 자료형으로 쓸 수 있음! (변수 제외)
-		//         개념으로 만들어둔 enum class struct
-		//		   내부 요소를 내가 설명해놓는 모든 것들은 -> 자료형으로 저장할 수 있음
-		//         함수도 자료형으로 저장할 수 있음!
+		//지금보여
+		static void 타이틀입력(조작키 입력된키, ref int select)
+		{
+			bool 계속해야하는거니;
+			
+			계속해야하는거니 = 방향키(입력된키, ref select);
 
-		//나열하다! enumerate
-		//컴퓨터는 숫자로, 나는 글자로 본다
-		//글자를 숫자에 매핑해놓은 것!
-		enum 조작키
+			if (!계속해야하는거니)
+			{
+				//지금 선택된 대상으로 이동하는 것!
+			}
+
+		}
+
+		static bool 방향키(조작키 입력된키, ref int select)
+        {
+
+            //키보드에서는 뭐가 나오는지 어떻게 정해야 하고? 이걸 어떻게 저장할 것인지
+            //입력된키 = 인풋키보드();
+            //입력된 키에 의해서 다른 행동을 할 수 있는 방법!
+            switch (입력된키)
+            {
+                //둘 중에 더 큰 거    =>최대값() Max()
+                //1  2  = 2
+                //7  2  = 7
+
+                //둘 중에 더 작은 거  =>최소값() Min()
+                //0  1  = 0
+                //9999 9999 = 9999
+
+                //숫자가 계속 내려간다고 했을 때!
+                //Select가 영원히 내려간다고 생각해보자
+                //Max(A,B)나 Min(A,B)을 가지고 0보다 밑으로 내려가지 않게 하는 방법이 있음!
+                case 조작키.상:
+                    select = Math.Max(select - 1, 0);
+                    return true;
+
+                case 조작키.하:
+                    select = Math.Min(select + 1, 2);
+                    return true;
+
+                case 조작키.확인:
+                    return false;
+                default:
+                    return true;
+            }
+        }
+        //자료형 : 어차피 컴퓨터 안에 있는 모든 것은 0과 1
+        //         0과 1의 뭉치를 어떻게 읽을 건지 선택한다
+        //         int long short bool byte float double string => 기본자료형!
+        //         이것들 말고도 직접 만든 웬만한 모든 것들은 자료형으로 쓸 수 있음! (변수 제외)
+        //         개념으로 만들어둔 enum class struct
+        //		   내부 요소를 내가 설명해놓는 모든 것들은 -> 자료형으로 저장할 수 있음
+        //         함수도 자료형으로 저장할 수 있음!
+
+        //나열하다! enumerate
+        //컴퓨터는 숫자로, 나는 글자로 본다
+        //글자를 숫자에 매핑해놓은 것!
+        public enum 조작키
 		{
 			//enum에서 부터 시작하니까 보통 마이너스를 신경쓰지 않음!
 			//enum은 int 자료형이랑 똑같고, 범위도 같다!
@@ -157,7 +231,7 @@ namespace CSProject2
 		//정해져있는 키 중에 하나를 누를 거잖슨
 		//키를 받아서 구분해보기!
 
-		 static 조작키 인풋키보드()
+		 public static 조작키 인풋키보드()
 		{
 			ConsoleKeyInfo 입력한키;
 			입력한키 = Console.ReadKey();

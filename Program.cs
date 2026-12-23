@@ -10,7 +10,32 @@
         //									f()
         static void Main()
         {
-            PrintScreen.ShowTitle();
+            PrintScreen.조작키 input = PrintScreen.조작키._지정되지않은키;
+
+            //1프레임 안에 계산을 하기도 함!!
+            //FPS = Frame Per Seconds
+            //Game Main Loop : 게임 메인 반복 구간
+
+            //if    메뉴가 눌리지 않았다면
+            //while 메뉴가 눌리지 않은 동안에!
+            //while은 if랑 동일하게 사용하되, while이라고만 적으면 (조건 맞으면) 반복해주지만!
+            //처음에 시작할 때에 딱 한 번 내용을 실행하고 그 다음에 조건을 판단하는 게 가능하다!
+            do //일단 해
+            {
+                //그리기 전에 지우고!
+                Console.Clear();
+                //화면을 그린다!
+                PrintScreen.Render();
+                //입력을 한다!
+                input = PrintScreen.인풋키보드();
+                PrintScreen.Input(input);
+            }
+            while (input != PrintScreen.조작키.메뉴);
+            {
+
+            }
+
+
         }
 
         static void ReferenceType_ValueType()
