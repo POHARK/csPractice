@@ -14,9 +14,34 @@ namespace CSProject2
 		static string? 클래스;
         static int index = 0;
 
-		static MainScreenDrawingFunction 본문그리기   =  ShowTitle;  
-		static OptionDrawingFunction     선택지그리기 =  나는타이틀메뉴를그려주는것을해버려; 
-		static InputFunction             입력받기     =  타이틀입력;  
+        static int 마스터 = 70;
+        static int 배경음 = 70;
+        static int 효과음 = 70;
+
+		static MainScreenDrawingFunction 본문그리기		=  ShowTitle;  
+		static OptionDrawingFunction     선택지그리기		=  나는타이틀메뉴를그려주는것을해버려; 
+		static InputFunction             입력받기		=  타이틀입력;  
+
+		static void 타이틀화면으로()
+		{
+            본문그리기	= ShowTitle;
+            선택지그리기 = 나는타이틀메뉴를그려주는것을해버려;
+            입력받기		= 타이틀입력;
+        }
+
+		static void 환경설정화면으로()
+		{
+            본문그리기	= ShowOption;
+            선택지그리기 = OptionMenu;
+            입력받기		= OptionInput;
+        }
+
+		static void 사운즈화면으로()
+		{
+            본문그리기      = ShowSounds;
+            선택지그리기    = SoundsMenu;
+            입력받기        = SoundsInput;
+        }
 
         //스타크래프트 시즈탱크
         //시즈모드를 하고 난 뒤에 기능이 바뀜
@@ -42,7 +67,7 @@ namespace CSProject2
         //탑재된 기능을 좀.. 교체할 수 는 없을까요?
         //제 계정이 다이아였으면 좋겠음
         //계정에다가 다른 기능을 탑재 시키는 것 => "대리"
-        //대리를 뛴다 => 대리자 => dwlegate => 델리게이트
+        //대리를 뛴다 => 대리자 => delegate => 델리게이트
         //함수는 어떻게 만들었는지
         //void 를 많이 씀 <= 이 위치는 반환값을 넣는 공간이었음
         //반환값 이름(매개변수)
@@ -50,7 +75,6 @@ namespace CSProject2
 		delegate void OptionDrawingFunction(ref int select);
 		delegate void InputFunction(조작키 입력된키, ref int select);
 		//입력을 받는 함수는 이렇게 생겼을 거임!
-
 
 
         //render = 그리기
@@ -61,13 +85,13 @@ namespace CSProject2
         public static void Render()
 		{
 			
-			ShowTitle();								// 본문을 그리는 방법!
-            나는타이틀메뉴를그려주는것을해버려(ref index); // 메뉴를 그리는 방법!
+			본문그리기();								// 본문을 그리는 방법!
+            선택지그리기(ref index);                     // 메뉴를 그리는 방법!
 		}
 
 		public static void Input(조작키 입력된키)
 		{
-			타이틀입력(입력된키, ref index);              // 입력을 받는 방법!
+			입력받기(입력된키, ref index);               // 입력을 받는 방법!
 		}
 
 		//프로그래밍에서 이름을 지을 때에
@@ -127,6 +151,146 @@ namespace CSProject2
 			색깔초기화();
 
         }
+
+		static void ShowOption()
+		{
+            녹색();
+            Console.WriteLine("[Option]");
+            Console.WriteLine("==============================");
+        }
+
+		static void OptionMenu(ref int select)
+		{
+            반짝한줄("[GamePlays]",		select, 0);
+            반짝한줄("[Inputs]",			select, 1);
+            반짝한줄("[Graphics]",		select, 2);
+            반짝한줄("[Sounds]",			select, 3);
+            반짝한줄("[Miscellaneous]",	select, 4);
+            녹색();
+            Console.WriteLine("----------------------");
+			색깔초기화();
+            반짝한줄("[Exit]",			select, 5);
+        }
+
+        static void OptionInput(조작키 입력된키, ref int select)
+        {
+            bool 계속해야하는거니;
+            계속해야하는거니 = 방향키(입력된키, ref select, 5);
+
+            if (!계속해야하는거니) //확인을 눌렀다면
+			{
+                switch (select)
+                {
+                    case 0:
+                        break;
+                    case 1:                        
+                        break;
+                    case 2:
+                        break;
+                    case 3:
+                        select = 0;
+                        사운즈화면으로();
+                        break;
+                    case 4:
+                        
+                        break;
+                    case 5:
+						select = 1;
+						타이틀화면으로();
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+		}
+
+		static void ShowSounds()
+		{            
+            녹색();
+            Console.WriteLine("[Option] -> ");
+            노랑();
+            Console.WriteLine("[Sounds]");
+            Console.WriteLine("==============================");
+            색깔초기화();
+        }
+
+        static void SoundsMenu(ref int select)
+        {
+            파랑();
+            Console.WriteLine("[Volume]");           
+            반짝한줄($"MASTER:<   {마스터}   >%", select, 0);
+            반짝한줄($"BGM   :<   {배경음}   >%", select, 1);
+            반짝한줄($"SFX   :<   {효과음}   >%", select, 2);
+            빨강();
+            Console.WriteLine("-----------------------------");
+            파랑();            
+            Console.WriteLine("[Announce]");            
+            반짝한줄("Type  :",  select, 3);
+            반짝한줄("[]", select, 4);
+            반짝한줄("[]", select, 5);
+            반짝한줄("[]", select, 6);
+            빨강();
+            Console.WriteLine("-----------------------------");
+            색깔초기화();
+            반짝한줄("[Exit]", select, 7);
+        }
+
+
+        static void SoundsInput(조작키 입력된키, ref int select)
+        {
+            switch (입력된키)
+            {
+                case 조작키.좌:
+                    switch (select)
+                    {
+                        case 0: 마스터--; break;
+                        case 1: 배경음--; break; 
+                        case 2: 효과음--; break; 
+                    }
+                    break;
+                case 조작키.우:
+                    switch (select)
+                    {
+                        case 0: 마스터++; break;
+                        case 1: 배경음++; break;
+                        case 2: 효과음++; break;
+                    }
+                    break;
+            }
+            if (!방향키(입력된키, ref select, 7)) //확인을 눌렀다면
+            {
+                //switch (value) => value에 따라 "기능"을 다르게 사용 [케이스를 나누고 각각 브레이크 필요, 값 표출 시 리턴도 사용해야함]
+                //(value) switch => value에 따라 "값"을 다르게 표시
+                switch (select)
+                {
+                    case 0:
+                        break;
+                    case 1:
+                        break;
+                    case 2:
+                        break;
+                    case 3:
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        break;
+                    case 6:
+                        break;
+                    case 7:
+                        select = 3;
+                        환경설정화면으로();
+                        break;
+                    default:
+                        break;
+                }
+            }
+
+        }
+
+        
+
         static void 나는타이틀메뉴를그려주는것을해버려(ref int select)
         {
             //                 escape sequence (그냥 글자가 아님!)
@@ -157,16 +321,28 @@ namespace CSProject2
 		{
 			bool 계속해야하는거니;
 			
-			계속해야하는거니 = 방향키(입력된키, ref select);
+			계속해야하는거니 = 방향키(입력된키, ref select, 2);
 
 			if (!계속해야하는거니)
 			{
-				//지금 선택된 대상으로 이동하는 것!
+				switch (select)
+				{
+					case 0:
+						break;
+					case 1:
+						select = 0;
+						환경설정화면으로();
+						break;
+					case 2:
+						break;                    
+                    default:
+						break;
+				}
 			}
 
 		}
 
-		static bool 방향키(조작키 입력된키, ref int select)
+		static bool 방향키(조작키 입력된키, ref int select, int 최댓값)
         {
 
             //키보드에서는 뭐가 나오는지 어떻게 정해야 하고? 이걸 어떻게 저장할 것인지
@@ -190,7 +366,7 @@ namespace CSProject2
                     return true;
 
                 case 조작키.하:
-                    select = Math.Min(select + 1, 2);
+                    select = Math.Min(select + 1, 최댓값);
                     return true;
 
                 case 조작키.확인:
